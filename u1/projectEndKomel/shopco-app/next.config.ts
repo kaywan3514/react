@@ -19,7 +19,8 @@
 // };
 
 // export default nextConfig;
-// ---------------------------------
+
+// !! ---------------------------------
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -33,7 +34,7 @@ const nextConfig = {
 };
 
 export default nextConfig;
-
+// *-------------------------------------- موبایل
 // ! فال شدن پلاگین :PWA:
 // /** @type {import('next').NextConfig} */
 // const withPWA = require('next-pwa')({
@@ -48,3 +49,4 @@ export default nextConfig;
 // };
 
 // module.exports = withPWA(nextConfig);
+

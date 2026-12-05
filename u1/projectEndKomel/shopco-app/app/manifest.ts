@@ -1,4 +1,5 @@
-// ! این فایل به سیستم عامل گوشی میگه که اپ شما چه نامی داره و چه ایکونی داره و چگونه باز میشه :
+// *شناسنامه اپ :
+// ! این فایل به سیستم عامل گوشی میگه که اپ شما چه نامی داره و چه ایکونی داره و چگونه باز میشه : 
 import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
