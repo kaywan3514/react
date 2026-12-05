@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Header from "@/components/Header";
@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   title: "SHOP.CO",
   description: "Find clothes that matches your style",
 };
+export const viewport: Viewport = {
+  themeColor: "#000000",
+};
 
 export default function RootLayout({
   children,
@@ -22,6 +25,18 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      {/* //! اضافه کردن تگ های PWA  : به لیوت : */}
+      {/* //* این تگ ها به گوشی میگن که این سایت قابلیت نصب به عنوان اپ رو داره : */}
+      <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/icon-192x192.png" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+        <meta
+          name="apple-mobile-web-app-status-bar-style"
+          content="black-translucent"
+        />
+      </head>
+
       {/* 👈 suppressHydrationWarning برای جلوگیری از ارور تم   : حالت تاریک بدون پرش کار بکنه :: */}
       <body
         className={`${inter.className} bg-white dark:bg-[#0A0A0A] text-black dark:text-white antialiased overflow-x-hidden transition-colors duration-300`}

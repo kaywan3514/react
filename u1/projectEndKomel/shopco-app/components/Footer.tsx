@@ -229,16 +229,16 @@ export default function Footer() {
               Shop.co © 2000-2023, All Rights Reserved
             </p>
             <div className="flex gap-1.5 md:gap-2">
-              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-blue-800 dark:text-blue-400">
+              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-blue-800 dark:text-blue-400 cursor-pointer">
                 VISA
               </span>
-              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-red-500">
+              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-red-500 cursor-pointer">
                 MC
               </span>
-              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-blue-600 dark:text-blue-400">
+              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-blue-600 dark:text-blue-400 cursor-pointer">
                 PayPal
               </span>
-              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-black dark:text-white">
+              <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-black dark:text-white cursor-pointer">
                 {" "}
                 Pay
               </span>

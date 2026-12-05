@@ -21,8 +21,59 @@
 // export default nextConfig;
 
 // !! ---------------------------------
-/** @type {import('next').NextConfig} */
-const nextConfig = {
+// /** @type {import('next').NextConfig} */
+// const nextConfig = {
+//   images: {
+//     remotePatterns: [
+//       {
+//         protocol: "https",
+//         hostname: "cdn.dummyjson.com",
+//       },
+//     ],
+//   },
+// };
+
+// export default nextConfig;
+// *-------------------------------------- موبایل
+// ! فال شدن پلاگین :PWA:
+// import withPWAInit from "next-pwa";
+
+// /** @type {import('next').NextConfig} */
+// const nextConfig = {
+//   images: {
+//     remotePatterns: [
+//       {
+//         protocol: 'https',
+//         hostname: 'cdn.dummyjson.com',
+//       },
+//     ],
+//   },
+// };
+
+// const withPWA = withPWAInit({
+//   dest: "public", // فایل‌های PWA رو توی پوشه public می‌سازه
+//   disable: process.env.NODE_ENV === "development", // موقع توسعه غیرفعال باشه تا سرعت بالا بمونه
+//   register: true,
+//   skipWaiting: true,
+// });
+
+// export default withPWA(nextConfig);
+
+// ! با پکیج مدرن ::: برای موبایل :::
+import type { NextConfig } from "next";
+import withPWAInit from "@ducanh2912/next-pwa";
+
+const withPWA = withPWAInit({
+  dest: "public",
+  disable: process.env.NODE_ENV === "development",
+  register: true,
+  workboxOptions: {
+    skipWaiting: true,
+    clientsClaim: true,
+  },
+});
+
+const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
@@ -31,22 +82,9 @@ const nextConfig = {
       },
     ],
   },
+  turbopack: {}, // 👈 این خط را اضافه کن
 };
 
-export default nextConfig;
-// *-------------------------------------- موبایل
-// ! فال شدن پلاگین :PWA:
-// /** @type {import('next').NextConfig} */
-// const withPWA = require('next-pwa')({
-//   dest: 'public', // محل ذخیره فایل‌های service worker
-//   register: true, // ثبت خودکار service worker
-//   skipWaiting: true, // فعال‌سازی فوری service worker جدید
-//   disable: process.env.NODE_ENV === 'development', // غیرفعال در محیط توسعه
-// });
+export default withPWA(nextConfig);
 
-// const nextConfig = {
-//   // ... سایر تنظیمات شما (مثل images)
-// };
-
-// module.exports = withPWA(nextConfig);
-
+// ----------------------------------------------------------------------

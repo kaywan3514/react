@@ -11,9 +11,9 @@ export default function CartPage() {
   const { items, removeItem, updateQuantity } = useCartStore();
 
   // ! اکتیو بودن اینپوت : وقتی کامپوننت مونت شد : باید بهش رف بدیم :
-  const inputRef = useRef(null);
+  const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    inputRef.current.focus();
+    inputRef.current?.focus();
   }, []);
 
   // محاسبه قیمت‌ها
@@ -48,11 +48,11 @@ export default function CartPage() {
     <div className="max-w-[1240px] mx-auto px-4 md:px-0 py-6 md:py-10">
       {/* Breadcrumb */}
       <div className="text-xs md:text-sm text-gray-500 mb-6 flex items-center gap-2">
-        <Link href="/" className="hover:text-black">
+        <Link href="/" className="hover:text-white">
           Home
-        </Link>{" "}
+        </Link>
         <span>&gt;</span>
-        <span className="text-black font-medium">Cart</span>
+        <span className="text-white font-medium">Cart</span>
       </div>
 
       <h1 className="text-3xl md:text-[40px] font-black uppercase mb-6">
@@ -94,7 +94,7 @@ export default function CartPage() {
                     {/* دکمه حذف */}
                     <button
                       onClick={() => removeItem(item.id, item.size, item.color)}
-                      className="text-[#FF3333] hover:text-red-700 transition p-1"
+                      className="text-[#FF3333] hover:text-red-700 transition p-1 cursor-pointer"
                     >
                       <Trash2 size={20} />
                     </button>
@@ -106,7 +106,7 @@ export default function CartPage() {
                     </p>
 
                     {/* کنترل تعداد */}
-                    <div className="flex items-center justify-between bg-[#F0F0F0] rounded-full px-3 md:px-4 py-2 w-[100px] md:w-[120px]">
+                    <div className="flex items-center justify-between bg-gray-400 rounded-full px-3 md:px-4 py-2 w-[100px] md:w-[120px]">
                       <button
                         onClick={() =>
                           updateQuantity(
@@ -182,7 +182,7 @@ export default function CartPage() {
                 ref={inputRef}
                 type="text"
                 placeholder="Add promo code"
-                className="bg-transparent outline-none w-full text-xs md:text-sm"
+                className="bg-transparent outline-none w-full text-xs md:text-sm text-red-500"
               />
             </div>
             <button className="bg-black text-white px-4 md:px-6 py-3 rounded-full font-medium text-xs md:text-sm hover:bg-gray-800 transition cursor-pointer">
