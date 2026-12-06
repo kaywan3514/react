@@ -1,3 +1,5 @@
+// گذاشتن دکمه اسکیپ برای موبایل : و دکمه هایی که ایکن دارند رو :aria-label :بدیم::
+
 // ! کامپوننت هدر : اضافه کردن دکمه تم به هدر :
 
 "use client";
@@ -18,7 +20,8 @@ import { useCartStore } from "@/store/cartStore";
 import { useAuthStore } from "@/store/authStore";
 import { useWishlistStore } from "@/store/wishlistStore";
 import { ThemeToggle } from "./ThemeToggle"; // 👈 ایمپورت دکمه تم
-
+import { useEffect } from "react"; // ایمپورت :
+import { supabase } from "@/lib/supabaseClient"; // 👈 این خط رو اضافه کن
 export default function Header() {
   const router = useRouter();
   const [searchQuery, setSearchQuery] = useState("");
@@ -34,18 +37,34 @@ export default function Header() {
     if (searchQuery.trim()) router.push(`/shop?q=${searchQuery.trim()}`);
   };
 
-  const handleLogout = () => {
-    logout();
+  // const handleLogout = () => {
+  //   logout();
+  //   router.push("/");
+  //   setIsMobileMenuOpen(false);
+  // };
+  // ! سیستم خروج از از سوپابیس :
+  const handleLogout = async () => {
+    await supabase.auth.signOut(); // 👈 این خط، کاربر رو از دیتابیس خارج میکنه
+    logout(); // پاک کردن استور محلی
     router.push("/");
     setIsMobileMenuOpen(false);
   };
-
   const navLinks = [
     { name: "Shop", href: "/shop", hasDropdown: true },
     { name: "On Sale", href: "/sale", hasDropdown: false },
     { name: "New Arrivals", href: "/new", hasDropdown: false },
     { name: "Brands", href: "/brands", hasDropdown: false },
   ];
+  // 👇 اضافه کردن مدیریت Escape برای منوی موبایل
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
 
   return (
     <header className="w-full relative">
@@ -115,6 +134,7 @@ export default function Header() {
                   if (q) router.push(`/shop?q=${q}`);
                 }}
                 className="md:hidden"
+                aria-label="Search"
               >
                 <Search size={22} />
               </button>
@@ -122,7 +142,11 @@ export default function Header() {
               {/* 👇 دکمه تغییر تم 👇 */}
               <ThemeToggle />
 
-              <Link href="/wishlist" className="relative">
+              <Link
+                href="/wishlist"
+                className="relative"
+                aria-label="View wishlist"
+              >
                 <Heart size={22} className="md:w-6 md:h-6" />
                 {wishlistItems.length > 0 && (
                   <span className="absolute -top-2 -right-2 bg-[#FF3333] text-white text-[10px] md:text-xs font-bold w-[18px] h-[18px] md:w-5 md:h-5 flex items-center justify-center rounded-full">
@@ -131,7 +155,11 @@ export default function Header() {
                 )}
               </Link>
 
-              <button onClick={openCart} className="relative">
+              <button
+                onClick={openCart}
+                className="relative"
+                aria-label="Open cart"
+              >
                 <ShoppingCart size={22} className="md:w-6 md:h-6" />
                 {totalItems > 0 && (
                   <span className="absolute -top-2 -right-2 bg-[#FF3333] text-white text-[10px] md:text-xs font-bold w-[18px] h-[18px] md:w-5 md:h-5 flex items-center justify-center rounded-full">
@@ -181,11 +209,19 @@ export default function Header() {
           <span className="text-2xl font-black tracking-tighter text-black dark:text-white">
             SHOP.CO
           </span>
-          <button
+          {/* <button
             onClick={() => setIsMobileMenuOpen(false)}
             className="p-1 text-gray-500 hover:text-black dark:hover:text-white"
           >
             <X size={24} />
+          </button> */}
+          {/* دکمه منوی موبایل : اضفه کردن ویژگی اریا لیبل : */}
+          <button
+            onClick={() => setIsMobileMenuOpen(true)}
+            className="md:hidden text-black dark:text-white p-1 -ml-1"
+            aria-label="Open menu"
+          >
+            <Menu size={24} />
           </button>
         </div>
         <nav className="flex flex-col p-5 gap-6 text-lg font-medium mt-2 text-black dark:text-white">

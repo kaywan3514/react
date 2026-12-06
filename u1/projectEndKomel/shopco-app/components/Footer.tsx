@@ -39,29 +39,56 @@ export default function Footer() {
                 wear. From women to men.
               </p>
               <div className="flex gap-3">
-                <Link
+                {/* <Link
                   href="#"
                   className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
                 >
                   <FaTwitter size={14} />
-                </Link>
-                <Link
+                </Link> */}
+                {/* <Link
                   href="#"
                   className="w-8 h-8 rounded-full bg-black text-white dark:bg-white dark:text-black flex items-center justify-center hover:bg-gray-800 dark:hover:bg-gray-200 transition"
                 >
                   <FaFacebookF size={14} />
-                </Link>
-                <Link
+                </Link> */}
+                {/* <Link
                   href="#"
                   className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
                 >
                   <FaInstagram size={14} />
-                </Link>
-                <Link
+                </Link> */}
+                {/* <Link
                   href="#"
                   className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
                 >
                   <FaGithub size={14} />
+                </Link> */}
+                {/* //! info links : */}
+                <Link
+                  href="/info/FaFacebook Page"
+                  className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
+                >
+                  <FaFacebookF size={14} />
+                </Link>
+                <Link
+                  href="/info/FaInstagram Page"
+                  className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
+                >
+                  <FaInstagram size={14} />
+                </Link>
+
+                <Link
+                  href="/info/customer-support"
+                  className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
+                >
+                  <FaFacebookF size={14} />
+                </Link>
+
+                <Link
+                  href="/info/FaTwitter Page"
+                  className="w-8 h-8 rounded-full bg-white dark:bg-[#1A1A1A] border border-gray-200 dark:border-gray-800 flex items-center justify-center hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition"
+                >
+                  <FaTwitter size={14} />
                 </Link>
               </div>
             </div>
@@ -71,33 +98,66 @@ export default function Footer() {
                 COMPANY
               </h4>
               <ul className="flex flex-col gap-2 md:gap-3 text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                <li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     About
                   </Link>
-                </li>
+                </li> */}
+                {/* //! لینک به صحفه اینفو : بقیه هم به این صورت  */}
                 <li>
+                  <Link
+                    href="/info/about"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    About
+                  </Link>
+                </li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Features
                   </Link>
-                </li>
+                </li> */}
                 <li>
+                  <Link
+                    href="/info/features"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Features
+                  </Link>
+                </li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Works
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
+                    href="/info/Works"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Works
+                  </Link>
+                </li>
+                {/* <li>
+                  <Link
                     href="#"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Career
+                  </Link>
+                </li> */}
+                <li>
+                  <Link
+                    href="/info/Carrer"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Career
@@ -110,33 +170,65 @@ export default function Footer() {
                 HELP
               </h4>
               <ul className="flex flex-col gap-2 md:gap-3 text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                <li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Customer Support
                   </Link>
-                </li>
+                </li> */}
                 <li>
+                  <Link
+                    href="/info/customer-support"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Customer Support
+                  </Link>
+                </li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Delivery Details
                   </Link>
-                </li>
+                </li> */}
                 <li>
+                  <Link
+                    href="/info/Delivery-Details"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Delivery-Details
+                  </Link>
+                </li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Terms & Conditions
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
+                    href="/info/Terms-Condations"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Terms-Condations
+                  </Link>
+                </li>
+                {/* <li>
+                  <Link
                     href="#"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li> */}
+                <li>
+                  <Link
+                    href="/info/Privacy Policy"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Privacy Policy
@@ -149,33 +241,69 @@ export default function Footer() {
                 FAQ
               </h4>
               <ul className="flex flex-col gap-2 md:gap-3 text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                <li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Account
                   </Link>
-                </li>
+                </li> */}
                 <li>
+                  <Link
+                    href="/info/Account"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Account
+                  </Link>
+                </li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Manage Deliveries
                   </Link>
-                </li>
+                </li> */}
+
                 <li>
+                  <Link
+                    href="/info/ Manage Deliveries"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    {" "}
+                    Manage Deliveries
+                  </Link>
+                </li>
+
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Orders
                   </Link>
-                </li>
+                </li> */}
                 <li>
                   <Link
+                    href="/info/Orders"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Orders
+                  </Link>
+                </li>
+
+                {/* <li>
+                  <Link
                     href="#"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Payments
+                  </Link>
+                </li> */}
+                <li>
+                  <Link
+                    href="/info/Payments"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Payments
@@ -188,22 +316,40 @@ export default function Footer() {
                 RESOURCES
               </h4>
               <ul className="flex flex-col gap-2 md:gap-3 text-xs md:text-sm text-gray-500 dark:text-gray-400">
-                <li>
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Free eBooks
                   </Link>
-                </li>
+                </li> */}
                 <li>
+                  <Link
+                    href="/info/Free eBooks"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Free eBooks
+                  </Link>
+                </li>
+
+                {/* <li>
                   <Link
                     href="#"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Development Tutorial
                   </Link>
+                </li> */}
+                <li>
+                  <Link
+                    href="/info/Development Tutorial"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Development Tutorial
+                  </Link>
                 </li>
+
                 <li>
                   <Link
                     href="#"
@@ -212,9 +358,17 @@ export default function Footer() {
                     How to - Blog
                   </Link>
                 </li>
-                <li>
+                {/* <li>
                   <Link
                     href="#"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    Youtube Playlist
+                  </Link>
+                </li> */}
+                <li>
+                  <Link
+                    href="/info/Youtube Playlist"
                     className="hover:text-black dark:hover:text-white transition"
                   >
                     Youtube Playlist
@@ -230,13 +384,34 @@ export default function Footer() {
             </p>
             <div className="flex gap-1.5 md:gap-2">
               <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-blue-800 dark:text-blue-400 cursor-pointer">
-                VISA
+                <li>
+                  <Link
+                    href="/info/VISA"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    VISA
+                  </Link>
+                </li>
               </span>
               <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-red-500 cursor-pointer">
-                MC
+                <li>
+                  <Link
+                    href="/info/MC"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    MC
+                  </Link>
+                </li>
               </span>
               <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-blue-600 dark:text-blue-400 cursor-pointer">
-                PayPal
+                <li>
+                  <Link
+                    href="/info/PayPal"
+                    className="hover:text-black dark:hover:text-white transition"
+                  >
+                    PayPal
+                  </Link>
+                </li>
               </span>
               <span className="bg-white dark:bg-[#1A1A1A] px-2 py-1 rounded-md border border-gray-200 dark:border-gray-800 text-[10px] md:text-xs font-bold text-black dark:text-white cursor-pointer">
                 {" "}

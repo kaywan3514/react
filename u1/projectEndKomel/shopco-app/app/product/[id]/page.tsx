@@ -5,7 +5,39 @@ import ProductTabs from "@/components/ProductTabs";
 import Link from "next/link";
 import Image from "next/image";
 import { Star } from "lucide-react";
-
+import type { Metadata } from "next";
+// ! open Graph : متا تگ های :برای اشتراک تو شبکه های اجتماعی ::
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const resolvedParams = await params;
+  try {
+    const product = await getSingleProduct(resolvedParams.id);
+    return {
+      title: `${product.title} | SHOP.CO`,
+      description: product.description || `Buy ${product.title} at SHOP.CO.`,
+      // 👇 این بخش جادوی Open Graph هست 👇
+      openGraph: {
+        title: product.title,
+        description: product.description || `Buy ${product.title} at SHOP.CO.`,
+        images: [
+          {
+            url: product.thumbnail, // عکس محصول
+            width: 800,
+            height: 600,
+            alt: product.title,
+          },
+        ],
+        type: "website",
+      },
+    };
+  } catch (error) {
+    return { title: "Product Not Found | SHOP.CO" };
+  }
+}
+// کامپ اصلی صحفه:
 export default async function ProductDetailPage({
   params,
 }: {

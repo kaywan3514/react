@@ -37,14 +37,35 @@ export default function ProductCard({ product }: { product: Product }) {
             className="object-contain p-2 md:p-4 group-hover:scale-105 transition-transform duration-300"
           />
 
-          <button
+          {/* <button
             onClick={(e) => {
               e.preventDefault();
               toggleWishlist(product);
             }}
-            className={`absolute top-3 right-3 p-2 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm transition-all duration-300 hover:scale-110 ${isLiked ? "text-red-500" : "text-gray-400 dark:text-gray-300 hover:text-black dark:hover:text-white"}`}
-          >
+            className={`absolute top-3 right-3 p-2 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm transition-all duration-300 hover:scale-110  ${isLiked ? "text-red-500" : "text-gray-400 dark:text-gray-300 hover:text-black dark:hover:text-white"}`} 
+            
+         >
             <Heart size={18} fill={isLiked ? "currentColor" : "none"} />
+          </button> */}
+          {/* //! دسترسی پذیری به دکمه قلب : */}
+          <button
+            onClick={(e) => {
+              e.preventDefault(); // جلوگیری از رفتن به صفحه محصول
+              toggleWishlist(product);
+            }}
+            // 👇 استایل‌های دقیق برای تم روشن و تاریک + افکت‌ها 👇
+            className={`absolute top-3 right-3 p-2 rounded-full bg-white/80 dark:bg-black/50 backdrop-blur-sm transition-all duration-300 hover:scale-110 ${
+              isLiked
+                ? "text-red-500"
+                : "text-gray-400 dark:text-gray-300 hover:text-black dark:hover:text-white"
+            }`}
+            aria-label={isLiked ? "Remove from wishlist" : "Add to wishlist"} // 👈 برای دسترس‌پذیری (نابینایان)
+          >
+            <Heart
+              size={18}
+              fill={isLiked ? "currentColor" : "none"}
+              stroke="currentColor"
+            />
           </button>
         </div>
 

@@ -137,11 +137,11 @@ export default function ProductInfo({ product }: { product: any }) {
       <div className="flex items-center gap-4">
         <div className="flex items-center justify-between bg-[#F0F0F0] dark:bg-[#1A1A1A] text-black dark:text-white rounded-full px-4 py-3 w-[120px] transition-colors">
           {/* 👇 دکمه‌های کم و زیاد کردن با تابع دقیق */}
-          <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}>
+          <button onClick={() => setQuantity((prev) => Math.max(1, prev - 1))} aria-label="Decrease quntity">
             <Minus size={18} />
           </button>
           <span className="font-medium">{quantity}</span>
-          <button onClick={() => setQuantity((prev) => prev + 1)}>
+          <button onClick={() => setQuantity((prev) => prev + 1)} aria-label="Increase quntity">
             <Plus size={18} />
           </button>
         </div>
