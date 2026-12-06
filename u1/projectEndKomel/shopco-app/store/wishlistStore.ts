@@ -28,6 +28,6 @@ export const useWishlistStore = create<WishlistStore>()(
         return get().items.some((item) => item.id === id);
       },
     }),
-    { name: "wishlist-storage" },
+    { name: "wishlist-storage",skipHydration:true }, 
   ),
 );

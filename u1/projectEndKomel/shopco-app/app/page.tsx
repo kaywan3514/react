@@ -174,10 +174,12 @@ export default async function Home() {
 
           {/* فلش‌ها */}
           <div className="flex gap-2 text-black dark:text-white transition-colors">
-            <button className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 cursor-pointer transition">
+            {/* <button className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 cursor-pointer transition"> */}
+              <button className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-[#1A1A1A] transition">
               <Image src="/images/arrow-down-bold 2.png" alt="left" width={20} height={20} className="object-contain" />
             </button>
-            <button className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 cursor-pointer transition">
+            {/* <button className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full border border-gray-300 hover:bg-gray-100 cursor-pointer transition"> */}
+             <button className="w-8 h-8 md:w-10 md:h-10 flex items-center justify-center rounded-full hover:bg-gray-100 dark:hover:bg-[#1A1A1A] transition">
               <Image src="/images/arrow-down-bold 1.png" alt="right" width={20} height={20} className="object-contain" />
             </button>
           </div>

@@ -5,10 +5,17 @@ import Link from "next/link";
 import { Star, Heart } from "lucide-react";
 import { Product } from "@/lib/types";
 import { useWishlistStore } from "@/store/wishlistStore";
-
+import { useState, useEffect } from "react";
 export default function ProductCard({ product }: { product: Product }) {
   const { toggleWishlist, isInWishlist } = useWishlistStore();
-  const isLiked = isInWishlist(product.id);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true); // 👈 فقط پس از مونت شدن کلاینت true می‌شود
+  }, []);
+  // در اولین رندر (سرور و کلاینت) قلب را خالی نشان بده تا از خطا جلوگیری شود
+  const isLiked = mounted ? isInWishlist(product.id) : false;
+  // const isLiked = isInWishlist(product.id);
 
   const hasDiscount = product.discountPercentage > 0;
   const finalPrice = hasDiscount
